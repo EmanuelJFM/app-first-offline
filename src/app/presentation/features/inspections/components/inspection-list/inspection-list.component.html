@@ -1,0 +1,72 @@
+<div class="list-container">
+  @if (inspections().length === 0) {
+    <div class="empty-state">
+      <span class="empty-icon">📋</span>
+      <h3>No hay inspecciones registradas</h3>
+      <p>Comienza agregando una nueva inspección usando el botón superior.</p>
+    </div>
+  } @else {
+    <div class="inspections-grid">
+      @for (inspection of inspections(); track inspection.id) {
+        <div class="inspection-card" [class.pending-card]="inspection.syncStatus === 'Pending'">
+          
+          <!-- Card Header -->
+          <div class="card-header">
+            <div class="header-main">
+              <h3 class="inspection-title" [title]="inspection.title">{{ inspection.title }}</h3>
+              <span class="inspection-date">{{ inspection.date | date:'dd/MM/yyyy' }}</span>
+            </div>
+            
+            <!-- Sync Status Badge -->
+            <span
+              class="status-badge"
+              [class.status-synced]="inspection.syncStatus === 'Synced'"
+              [class.status-pending]="inspection.syncStatus === 'Pending'"
+            >
+              <span class="status-dot"></span>
+              {{ inspection.syncStatus === 'Synced' ? 'Sincronizado' : 'Pendiente' }}
+            </span>
+          </div>
+
+          <!-- Card Body -->
+          <div class="card-body">
+            <p class="inspection-observation">{{ inspection.observation }}</p>
+
+            <!-- Mini Photo Grid -->
+            @if (inspection.photos && inspection.photos.length > 0) {
+              <div class="card-photos">
+                @for (photo of inspection.photos; track photo) {
+                  <img
+                    [src]="photo"
+                    alt="Evidencia"
+                    class="thumbnail-photo"
+                    (click)="showPhoto(photo)"
+                    title="Click para ampliar"
+                  />
+                }
+              </div>
+            }
+          </div>
+
+          <!-- Card Footer -->
+          <div class="card-footer">
+            <button class="btn btn-edit" (click)="onEdit(inspection)">
+              <span class="edit-icon">✏️</span> Editar Observación
+            </button>
+          </div>
+
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Lightbox Modal for Photo Enlargement -->
+  @if (activePhotoUrl(); as photoUrl) {
+    <div class="lightbox-overlay" (click)="closePhoto()">
+      <div class="lightbox-content" (click)="$event.stopPropagation()">
+        <button class="btn-lightbox-close" (click)="closePhoto()">&times;</button>
+        <img [src]="photoUrl" alt="Foto ampliada de la inspección" class="lightbox-img" />
+      </div>
+    </div>
+  }
+</div>

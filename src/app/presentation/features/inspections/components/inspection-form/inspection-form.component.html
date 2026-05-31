@@ -1,0 +1,113 @@
+<div class="form-container">
+  <h2 class="form-title">
+    @if (inspectionToEdit()) {
+      Editar Observación
+    } @else {
+      Nueva Inspección de Campo
+    }
+  </h2>
+
+  <form [formGroup]="inspectionForm" (ngSubmit)="onSubmit()" class="form-layout">
+    <!-- Título -->
+    <div class="form-group">
+      <label for="title">Título de la Inspección <span class="required">*</span></label>
+      <input
+        type="text"
+        id="title"
+        formControlName="title"
+        class="form-control"
+        [class.is-invalid]="inspectionForm.get('title')?.touched && inspectionForm.get('title')?.invalid"
+        placeholder="Ej. Inspección de Estructura Norte"
+      />
+      @if (inspectionForm.get('title')?.touched && inspectionForm.get('title')?.invalid) {
+        <small class="error-message">El título es requerido.</small>
+      }
+    </div>
+
+    <!-- Fecha -->
+    <div class="form-group">
+      <label for="date">Fecha <span class="required">*</span></label>
+      <input
+        type="date"
+        id="date"
+        formControlName="date"
+        class="form-control"
+        [class.is-invalid]="inspectionForm.get('date')?.touched && inspectionForm.get('date')?.invalid"
+      />
+      @if (inspectionForm.get('date')?.touched && inspectionForm.get('date')?.invalid) {
+        <small class="error-message">La fecha es requerida.</small>
+      }
+    </div>
+
+    <!-- Observación -->
+    <div class="form-group">
+      <label for="observation">Observación <span class="required">*</span></label>
+      <textarea
+        id="observation"
+        formControlName="observation"
+        class="form-control textarea-control"
+        [class.is-invalid]="inspectionForm.get('observation')?.touched && inspectionForm.get('observation')?.invalid"
+        rows="4"
+        placeholder="Describa los hallazgos detalladamente..."
+      ></textarea>
+      @if (inspectionForm.get('observation')?.touched && inspectionForm.get('observation')?.invalid) {
+        <small class="error-message">La observación es requerida.</small>
+      }
+    </div>
+
+    <!-- Fotos (Solo al crear o si ya existen fotos al editar) -->
+    <div class="form-group">
+      <label>Fotografías <span class="optional">(Opcional)</span></label>
+      
+      <!-- Upload area (only when creating new or optionally adding to existing if desired. In our case, we can add pictures in both, but editing is limited to observation according to user requirement "editar únicamente el campo Observación". Thus, when editing, we shouldn't allow adding new photos to respect "editar únicamente...". But we can display the existing ones. So let's hide the input when editing, or disable it). -->
+      @if (!inspectionToEdit()) {
+        <div class="file-upload-zone">
+          <input
+            type="file"
+            id="photo-upload"
+            accept="image/*"
+            multiple
+            (change)="onFileSelected($event)"
+            class="file-input"
+          />
+          <label for="photo-upload" class="file-upload-label">
+            <span class="upload-icon">📷</span>
+            <span>Seleccionar o arrastrar imágenes</span>
+            <span class="file-limits">Formatos soportados: JPG, PNG</span>
+          </label>
+        </div>
+      }
+
+      <!-- Photos Preview Grid -->
+      @if (uploadedPhotos().length > 0) {
+        <div class="photos-preview-grid">
+          @for (photo of uploadedPhotos(); track photo; let i = $index) {
+            <div class="photo-preview-item">
+              <img [src]="photo" alt="Vista previa de inspección" class="photo-img" />
+              @if (!inspectionToEdit()) {
+                <button
+                  type="button"
+                  class="btn-remove-photo"
+                  (click)="removePhoto(i)"
+                  title="Eliminar foto"
+                >
+                  &times;
+                </button>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Acciones -->
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">
+        Cancelar
+      </button>
+      <button type="submit" class="btn btn-primary">
+        Guardar
+      </button>
+    </div>
+  </form>
+</div>

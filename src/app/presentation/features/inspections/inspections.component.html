@@ -1,0 +1,79 @@
+<div class="app-wrapper">
+  <!-- Header Bar -->
+  <header class="app-header">
+    <div class="header-content">
+      <div class="app-logo">
+        <span class="logo-icon">👷‍♂️</span>
+        <div>
+          <h1>Inspector</h1>
+          <p class="subtitle">Registro de Inspecciones de Campo</p>
+        </div>
+      </div>
+
+      <!-- Network Connection Status -->
+      <div class="connection-status">
+        @if (networkState.isOnline()) {
+          <span class="status-indicator online">
+            <span class="pulse-dot"></span>
+            Online
+          </span>
+        } @else {
+          <span class="status-indicator offline">
+            <span class="pulse-dot"></span>
+            Offline-mode
+          </span>
+        }
+      </div>
+    </div>
+  </header>
+
+  <!-- Control & Actions Bar -->
+  <section class="controls-bar">
+    <div class="controls-left">
+      <!-- Sync Status Summary -->
+      @if (syncService.isSyncing()) {
+        <span class="sync-banner syncing">
+          <span class="spinner"></span> Sincronizando datos...
+        </span>
+      } @else {
+        <!-- Mock API Error Toggle -->
+        <label class="toggle-control" title="Activa esto para forzar que las llamadas de red fallen y probar el estado pendiente">
+          <input
+            type="checkbox"
+            [checked]="simulateApiError()"
+            (change)="toggleSimulateApiError()"
+          />
+          <span class="control-label">Simular Fallo de API</span>
+        </label>
+      }
+    </div>
+
+    <div class="controls-right">
+      @if (!showForm()) {
+        <button class="btn btn-primary-action" (click)="openCreateForm()">
+          + Nueva Inspección
+        </button>
+      }
+    </div>
+  </section>
+
+  <!-- Main View Area -->
+  <main class="main-content">
+    @if (showForm()) {
+      <div class="fade-in">
+        <app-inspection-form
+          [inspectionToEdit]="selectedInspection()"
+          (save)="onSaveInspection($event)"
+          (cancel)="onCancelForm()"
+        ></app-inspection-form>
+      </div>
+    } @else {
+      <div class="fade-in">
+        <app-inspection-list
+          [inspections]="inspectionState.inspections()"
+          (edit)="onEdit($event)"
+        ></app-inspection-list>
+      </div>
+    }
+  </main>
+</div>

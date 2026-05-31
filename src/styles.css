@@ -1,1 +1,82 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --primary-color: #4f46e5;
+  --primary-color-hover: #4338ca;
+  --primary-color-focus: rgba(79, 70, 229, 0.15);
+  --primary-color-shadow: rgba(79, 70, 229, 0.25);
+  --primary-color-light: rgba(79, 70, 229, 0.05);
+
+  --app-bg: #f8fafc;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-shadow-hover: rgba(15, 23, 42, 0.08);
+  --card-border-hover: rgba(79, 70, 229, 0.2);
+  --card-footer-bg: #f8fafc;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-disabled: #94a3b8;
+  --border-color: #e2e8f0;
+  
+  --input-bg: #ffffff;
+  --input-disabled-bg: #f1f5f9;
+  --upload-zone-bg: #f8fafc;
+  --upload-zone-hover-bg: #f1f5f9;
+  
+  --badge-synced-bg: #dcfce7;
+  --badge-synced-text: #15803d;
+  --badge-pending-bg: #fef3c7;
+  --badge-pending-text: #b45309;
+}
+
+/* Dark mode preferences support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary-color: #6366f1;
+    --primary-color-hover: #4f46e5;
+    --primary-color-focus: rgba(99, 102, 241, 0.2);
+    --primary-color-shadow: rgba(99, 102, 241, 0.3);
+    --primary-color-light: rgba(99, 102, 241, 0.1);
+
+    --app-bg: #0b0f19;
+    --card-bg: rgba(17, 24, 39, 0.85);
+    --card-shadow-hover: rgba(0, 0, 0, 0.3);
+    --card-border-hover: rgba(99, 102, 241, 0.35);
+    --card-footer-bg: #111827;
+
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-disabled: #475569;
+    --border-color: #1f2937;
+    
+    --input-bg: #1f2937;
+    --input-disabled-bg: #111827;
+    --upload-zone-bg: #111827;
+    --upload-zone-hover-bg: #1f2937;
+    
+    --badge-synced-bg: rgba(16, 185, 129, 0.15);
+    --badge-synced-text: #34d399;
+    --badge-pending-bg: rgba(245, 158, 11, 0.15);
+    --badge-pending-text: #fbbf24;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--app-bg);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a, button, input, textarea {
+  transition: all 0.2s ease;
+}
